@@ -31,6 +31,11 @@ class CategoryRepository:
         self.db.commit()
         self.db.refresh(category)
         return category
+    
+    def update(self, category: Category):
+       self.db.commit()
+       self.db.refresh(category)
+       return category
 
     def delete(self, category: Category):
         self.db.delete(category)

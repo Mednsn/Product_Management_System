@@ -1,7 +1,7 @@
 
 from typing import TYPE_CHECKING
-
-from sqlalchemy import String, Float, ForeignKey, CheckConstraint
+from decimal import Decimal
+from sqlalchemy import String, Numeric, ForeignKey, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core.database import Base
@@ -24,8 +24,8 @@ class Product(Base):
         nullable=False
     )
 
-    price: Mapped[float] = mapped_column(
-        Float,
+    price: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2),
         nullable=False
     )
 
