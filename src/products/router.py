@@ -1,20 +1,17 @@
 from fastapi import APIRouter, Depends, status
 
-from src.products.schemas import (
-    ProductCreate,
-    ProductUpdate,
-    ProductResponse
-)
+from src.products.schemas import ( ProductCreate, ProductUpdate, ProductResponse )
 from src.products.service import ProductService
 from src.products.dependencies import get_product_service
 from src.products.mapper import map_product_to_response
+from src.auth.dependencies import get_current_admin
 
 
 router = APIRouter(
     prefix="/products",
-    tags=["Products"]
+    tags=["Products"],
+    dependencies=[Depends(get_current_admin)]
 )
-
 
 @router.post(
     "/",

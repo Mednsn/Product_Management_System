@@ -1,11 +1,10 @@
-
 from fastapi import FastAPI
-from src.core.exceptions import register_exception_hundler
+from core.exceptions import register_exception_hundler
 
 from src.categories.router import router as category_router
 from src.products.router import router as product_router
 
-
+from src.auth.router import router as auth_router
 
 app = FastAPI(
     title="Product Management System API",
@@ -17,6 +16,7 @@ register_exception_hundler(app)
 
 app.include_router(category_router)
 app.include_router(product_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

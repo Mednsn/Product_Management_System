@@ -1,20 +1,17 @@
 from fastapi import APIRouter, Depends, status
 
-from src.categories.schemas import (
-    CategoryCreate,
-    CategoryUpdate,
-    CategoryResponse
-)
+from src.categories.schemas import ( CategoryCreate, CategoryUpdate, CategoryResponse )
 from src.categories.service import CategoryService
 from src.categories.dependencies import get_category_service
 from src.categories.mapper import map_category_to_response
+from src.auth.dependencies import get_current_admin
 
 
 router = APIRouter(
     prefix="/categories",
-    tags=["Categories"]
+    tags=["Categories"],
+    dependencies=[Depends(get_current_admin)]
 )
-
 
 @router.post(
     "/",
